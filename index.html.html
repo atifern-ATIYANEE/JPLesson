@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สื่อการสอนภาษาญี่ปุ่น: います & あります</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body { font-family: 'Sarabun', 'Noto Sans JP', sans-serif; }
+        .jp-font { font-family: 'Noto Sans JP', sans-serif; }
+        .tab-active { background-color: #4f46e5; color: white; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .loader { border-top-color: #4f46e5; border-right-color: transparent; border-bottom-color: transparent; border-left-color: transparent; border-width: 4px; border-style: solid; border-radius: 50%; width: 40px; height: 40px; animation: spinner 1s linear infinite; }
+        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* Modal Style */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 50; align-items: center; justify-content: center; }
+        .modal-overlay.active { display: flex; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12 relative">
+            <h1 class="text-4xl font-bold text-indigo-600 mb-2">Japanese For Beginners</h1>
+            <p class="text-lg text-slate-500">ฝึกฝนการใช้ Imasu (います) & Arimasu (あります)</p>
+            
+            <!-- Share Button -->
+            <button onclick="window.toggleQRModal()" class="md:absolute top-0 right-0 mt-4 md:mt-0 p-2 bg-white rounded-full shadow-sm border border-slate-200 hover:bg-slate-50 transition-all flex items-center gap-2 text-sm font-bold text-indigo-600 mx-auto md:mx-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm2 2V5h1v1H5zM3 13a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3zm2 2v-1h1v1H5zM13 3a1 1 0 00-1 1v3a1 1 0 001 1h3a1 1 0 001-1V4a1 1 0 00-1-1h-3zm1 2v1h1V5h-1z" clip-rule="evenodd" />
+                    <path d="M11 4a1 1 0 10-2 0v1a1 1 0 002 0V4zM10 7a1 1 0 011 1v1h2a1 1 0 110 2h-3a1 1 0 01-1-1V8a1 1 0 011-1zM16 9a1 1 0 100 2 1 1 0 000-2zM9 13a1 1 0 011-1h1a1 1 0 110 2H10a1 1 0 01-1-1zM7 11a1 1 0 100-2 1 1 0 000 2zM11 15a1 1 0 100-2 1 1 0 000 2zM15 15a1 1 0 100-2 1 1 0 000 2z" />
+                </svg>
+                แชร์บทเรียน
+            </button>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 mb-8 justify-center">
+            <button onclick="window.switchTab('grammar')" id="btn-grammar" class="tab-btn flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all bg-white text-slate-600 hover:bg-indigo-50 tab-active">
+                Grammar
+            </button>
+            <button onclick="window.switchTab('vocab')" id="btn-vocab" class="tab-btn flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all bg-white text-slate-600 hover:bg-indigo-50">
+                Vocabulary
+            </button>
+            <button onclick="window.switchTab('roleplay')" id="btn-roleplay" class="tab-btn flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all bg-white text-slate-600 hover:bg-indigo-50">
+                Role Play
+            </button>
+            <button onclick="window.switchTab('quiz')" id="btn-quiz" class="tab-btn flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all bg-white text-slate-600 hover:bg-indigo-50">
+                Practice Quiz
+            </button>
+            <button onclick="window.switchTab('leaderboard')" id="btn-leaderboard" class="tab-btn flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all bg-white text-slate-600 hover:bg-indigo-50">
+                🏆 Leaderboard
+            </button>
+        </div>
+
+        <main id="content">
+            <!-- Content will be injected here by JavaScript -->
+        </main>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="modal-overlay" onclick="window.toggleQRModal()">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl text-center max-w-sm w-full m-4" onclick="event.stopPropagation()">
+            <h3 class="text-2xl font-bold mb-2 text-indigo-600">Scan to Join</h3>
+            <p class="text-slate-500 mb-4 text-sm">ให้นักเรียนสแกน QR Code นี้เพื่อเริ่มบทเรียนและทำแบบทดสอบ</p>
+            
+            <div class="mb-4">
+                <label class="block text-left text-xs font-bold text-slate-400 uppercase mb-1">Link URL (คัดลอกลิงก์มาวางที่นี่)</label>
+                <input type="text" id="qrUrlInput" class="w-full text-xs p-2 border border-slate-200 rounded-lg bg-slate-50 outline-none focus:ring-1 focus:ring-indigo-500" placeholder="Paste your hosted link here...">
+                <button onclick="window.updateQRCode()" class="mt-2 w-full text-xs bg-indigo-500 text-white py-1 rounded-lg hover:bg-indigo-600">Update QR Code</button>
+            </div>
+
+            <div id="qrcode" class="flex justify-center mb-6 p-4 bg-slate-50 rounded-xl"></div>
+            
+            <p class="text-[10px] text-slate-400 mb-4 italic leading-tight text-left">
+                *หมายเหตุ: หากคุณเปิดไฟล์จากคอมพิวเตอร์ (Local File) QR Code อาจไม่ทำงานบนมือถือ แนะนำให้อัปโหลดไฟล์ขึ้น Google Drive หรือ Web Host ก่อน
+            </p>
+            
+            <button onclick="window.toggleQRModal()" class="w-full bg-slate-100 text-slate-600 py-3 rounded-xl font-bold hover:bg-slate-200 transition-all">ปิด</button>
+        </div>
+    </div>
+
+    <footer class="max-w-4xl mx-auto mt-12 pt-8 border-t border-slate-200 text-center text-slate-400 text-sm">
+        สื่อการสอนภาษาญี่ปุ่นสำหรับผู้เริ่มต้น • รองรับตัวอักษรหิรางานะและโรมันจิ
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, query, limit, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global Firebase Config and State
+        const firebaseConfigStr = typeof window.__firebase_config !== 'undefined' ? window.__firebase_config : null;
+        let db, auth;
+        const appId = typeof window.__app_id !== 'undefined' ? window.__app_id : 'japanese-beginner-app';
+        
+        let user = null;
+        let userName = "";
+        let isSaving = false;
+
+        if (firebaseConfigStr) {
+            const firebaseConfig = JSON.parse(firebaseConfigStr);
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+
+            const initAuth = async () => {
+                try {
+                    if (typeof window.__initial_auth_token !== 'undefined' && window.__initial_auth_token) {
+                        await signInWithCustomToken(auth, window.__initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (e) { console.error("Auth error:", e); }
+            };
+
+            onAuthStateChanged(auth, (u) => { user = u; });
+            initAuth();
+        }
+
+        // Data Structures
+        const vocabulary = {
+            nouns: [
+                { hira: 'いぬ', romaji: 'Inu', thai: 'สุนัข', type: 'Living' },
+                { hira: 'ねこ', romaji: 'Neko', thai: 'แมว', type: 'Living' },
+                { hira: 'ひと', romaji: 'Hito', thai: 'คน', type: 'Living' },
+                { hira: 'ともだち', romaji: 'Tomodachi', thai: 'เพื่อน', type: 'Living' },
+                { hira: 'せんせい', romaji: 'Sensei', thai: 'อาจารย์', type: 'Living' },
+                { hira: 'つくえ', romaji: 'Tsukue', thai: 'โต๊ะ', type: 'Object' },
+                { hira: 'いす', romaji: 'Isu', thai: 'เก้าอี้', type: 'Object' },
+                { hira: 'ほん', romaji: 'Hon', thai: 'หนังสือ', type: 'Object' },
+                { hira: 'くるま', romaji: 'Kuruma', thai: 'รถยนต์', type: 'Object' },
+                { hira: 'ごはん', romaji: 'Gohan', thai: 'ข้าว/อาหาร', type: 'Object' }
+            ],
+            positions: [
+                { hira: 'うえ', romaji: 'Ue', thai: 'บน (On/Above)' },
+                { hira: 'した', romaji: 'Shita', thai: 'ล่าง (Under/Below)' },
+                { hira: 'なか', romaji: 'Naka', thai: 'ใน (Inside)' },
+                { hira: 'そと', romaji: 'Soto', thai: 'นอก (Outside)' },
+                { hira: 'まえ', romaji: 'Mae', thai: 'หน้า (Front)' },
+                { hira: 'うしろ', romaji: 'Ushiro', thai: 'หลัง (Back)' },
+                { hira: 'みぎ', romaji: 'Migi', thai: 'ขวา (Right)' },
+                { hira: 'ひだり', romaji: 'Hidari', thai: 'ซ้าย (Left)' },
+                { hira: 'となり', romaji: 'Tonari', thai: 'ข้างๆ (Next to)' },
+                { hira: 'ちかく', romaji: 'Chikaku', thai: 'ใกล้ๆ (Near)' }
+            ],
+            verbs: [
+                { hira: 'たべます', romaji: 'Tabemasu', thai: 'กิน' },
+                { hira: 'みます', romaji: 'Mimasu', thai: 'ดู' },
+                { hira: 'いきます', romaji: 'Ikimasu', thai: 'ไป' },
+                { hira: 'きます', romaji: 'Kimasu', thai: 'มา' },
+                { hira: 'かえります', romaji: 'Kaerimasu', thai: 'กลับ' },
+                { hira: 'のみます', romaji: 'Nomimasu', thai: 'ดื่ม' },
+                { hira: 'ねます', romaji: 'Nemasu', thai: 'นอน' },
+                { hira: 'おきます', romaji: 'Okimasu', thai: 'ตื่น' },
+                { hira: 'よみます', romaji: 'Yomimasu', thai: 'อ่าน' },
+                { hira: 'べんきょうします', romaji: 'Benkyou shimasu', thai: 'เรียน' },
+            ]
+        };
+
+        const quizData = [
+            { q: "คำว่า 'มีคน' ในภาษาญี่ปุ่นควรใช้คำกริยาใด?", a: ["います (Imasu)", "あります (Arimasu)"], correct: 0, hint: "คนเป็นสิ่งมีชีวิต" },
+            { q: "Niwa ni inu ga ___ (มีสุนัขอยู่ในสวน)", a: ["あります (Arimasu)", "います (Imasu)"], correct: 1, hint: "Inu = สุนัข" },
+            { q: "ถ้าจะบอกว่า 'มีหนังสืออยู่บนโต๊ะ' ต้องใช้?", a: ["あります (Arimasu)", "います (Imasu)"], correct: 0, hint: "หนังสือเป็นวัตถุ" },
+            { q: "รูปปฏิเสธของ あります (Arimasu) คือ?", a: ["ありません (Arimasen)", "いません (Imasen)"], correct: 0 },
+            { q: "'แมว' ในภาษาญี่ปุ่นคือคำว่า?", a: ["いぬ (Inu)", "ねこ (Neko)"], correct: 1 },
+            { q: "โครงสร้างบอกที่อยู่ 'ประธาน อยู่ที่ สถานที่' คือ?", a: ["N は Place に います/あります", "Place に N は います/あります"], correct: 0 },
+            { q: "'Tsukue' (つくえ) แปลว่า?", a: ["เก้าอี้", "โต๊ะ"], correct: 1 },
+            { q: "ต้นไม้ (Ki) ในทางไวยากรณ์นี้ใช้คู่กับ?", a: ["あります (Arimasu)", "います (Imasu)"], correct: 0, hint: "พืชจัดเป็นสิ่งไม่มีชีวิตในบทนี้" },
+            { q: "คำถาม 'อยู่ไหม?' (สิ่งมีชีวิต) คือ?", a: ["いますか (Imasu ka?)", "ありますか (Arimasu ka?)"], correct: 0 },
+            { q: "คำกริยา 'กิน' คือ?", a: ["のみます (Nomimasu)", "たべます (Tabemasu)"], correct: 1 },
+        ];
+
+        let currentTab = 'grammar';
+        let quizIndex = 0;
+        let score = 0;
+
+        // --- Window Exposed Functions ---
+
+        window.toggleQRModal = () => {
+            const modal = document.getElementById('qrModal');
+            const input = document.getElementById('qrUrlInput');
+            if (!modal.classList.contains('active')) {
+                if (!input.value) input.value = window.location.href;
+                window.updateQRCode();
+            }
+            modal.classList.toggle('active');
+        };
+
+        window.updateQRCode = () => {
+            const qrcodeContainer = document.getElementById('qrcode');
+            const url = document.getElementById('qrUrlInput').value || window.location.href;
+            qrcodeContainer.innerHTML = "";
+            new QRCode(qrcodeContainer, {
+                text: url, width: 200, height: 200,
+                colorDark : "#4f46e5", colorLight : "#f8fafc",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        };
+
+        window.switchTab = (tabId) => {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('tab-active'));
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if(activeBtn) activeBtn.classList.add('tab-active');
+            renderContent();
+        };
+
+        const renderContent = async () => {
+            const container = document.getElementById('content');
+            if (currentTab === 'grammar') {
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white p-8 rounded-3xl shadow-sm border border-indigo-100 border-b-4 border-b-indigo-400">
+                                <h3 class="text-2xl font-bold mb-2 text-indigo-700">います (Imasu)</h3>
+                                <p class="text-slate-500 mb-4">ใช้กับสิ่งมีชีวิต (Living things)</p>
+                                <ul class="space-y-2 text-slate-700">
+                                    <li>✅ คน (People)</li>
+                                    <li>✅ สัตว์ (Animals)</li>
+                                    <li>✅ แมลง (Insects)</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-8 rounded-3xl shadow-sm border border-emerald-100 border-b-4 border-b-emerald-400">
+                                <h3 class="text-2xl font-bold mb-2 text-emerald-700">あります (Arimasu)</h3>
+                                <p class="text-slate-500 mb-4">ใช้กับสิ่งไม่มีชีวิต (Non-living)</p>
+                                <ul class="space-y-2 text-slate-700">
+                                    <li>✅ สิ่งของ (Objects)</li>
+                                    <li>✅ พืช (Plants/Trees)</li>
+                                    <li>✅ สถานที่ (Places/Events)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="bg-indigo-900 text-white p-8 rounded-3xl shadow-xl">
+                            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">📝 Sentence Structures</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <p class="text-indigo-300 text-sm font-bold uppercase mb-2">1. บอกว่า "มีอะไร" อยู่ที่ไหน</p>
+                                    <div class="bg-indigo-800 p-4 rounded-xl font-mono text-lg">[สถานที่] に [คำนาม] が います/あります</div>
+                                </div>
+                                <div>
+                                    <p class="text-indigo-300 text-sm font-bold uppercase mb-2">2. บอกว่า "สิ่งนั้น" อยู่ที่ไหน</p>
+                                    <div class="bg-indigo-800 p-4 rounded-xl font-mono text-lg">[คำนาม] は [สถานที่] に います/あります</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+            } else if (currentTab === 'vocab') {
+                container.innerHTML = `
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-indigo-600 border-b-2 border-indigo-100 pb-2">Nouns (คำนาม)</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                                ${vocabulary.nouns.map(item => `
+                                    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                                        <p class="text-2xl font-bold text-indigo-900 jp-font">${item.hira}</p>
+                                        <p class="text-xs text-slate-400 font-medium uppercase tracking-tighter">${item.romaji}</p>
+                                        <p class="text-slate-600 mt-2">${item.thai}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-amber-600 border-b-2 border-amber-100 pb-2">Positions (ตำแหน่ง)</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                                ${vocabulary.positions.map(item => `
+                                    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                                        <p class="text-2xl font-bold text-amber-900 jp-font">${item.hira}</p>
+                                        <p class="text-xs text-slate-400 font-medium uppercase tracking-tighter">${item.romaji}</p>
+                                        <p class="text-slate-600 mt-2 text-sm">${item.thai}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-emerald-600 border-b-2 border-emerald-100 pb-2">Verbs (คำกริยา)</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                                ${vocabulary.verbs.map(item => `
+                                    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                                        <p class="text-xl font-bold text-emerald-900 jp-font">${item.hira}</p>
+                                        <p class="text-xs text-slate-400 font-medium uppercase tracking-tighter">${item.romaji}</p>
+                                        <p class="text-slate-600 mt-2">${item.thai}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>`;
+            } else if (currentTab === 'roleplay') {
+                container.innerHTML = `
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="text-2xl font-bold mb-8 text-center">Practice Conversation</h3>
+                        <div class="space-y-6 flex flex-col gap-4">
+                            <div class="self-start max-w-[85%] bg-indigo-50 p-5 rounded-2xl border border-indigo-100">
+                                <p class="text-xl jp-font">すみません、ねこは どこに いますか。</p>
+                                <p class="text-slate-500 text-xs italic tracking-tighter">Sumimasen, neko wa doko ni imasu ka?</p>
+                            </div>
+                            <div class="self-end max-w-[85%] bg-emerald-50 p-5 rounded-2xl border border-emerald-100 text-right">
+                                <p class="text-xl jp-font">ねこは くるまの したに います。</p>
+                                <p class="text-slate-500 text-xs italic tracking-tighter">Neko wa kuruma no shita ni imasu.</p>
+                            </div>
+                        </div>
+                    </div>`;
+            } else if (currentTab === 'quiz') {
+                userName ? renderQuiz() : renderNameRegistration();
+            } else if (currentTab === 'leaderboard') {
+                renderLeaderboard();
+            }
+        };
+
+        const renderNameRegistration = () => {
+            const container = document.getElementById('content');
+            container.innerHTML = `
+                <div class="max-w-md mx-auto bg-white p-8 rounded-3xl shadow-lg border text-center">
+                    <h3 class="text-2xl font-bold mb-4">ระบุชื่อเพื่อเริ่มแบบทดสอบ</h3>
+                    <input type="text" id="nameInput" placeholder="ชื่อของคุณ..." class="w-full p-4 border rounded-xl mb-4" maxlength="20">
+                    <button onclick="window.registerName()" class="w-full bg-indigo-600 text-white p-4 rounded-xl font-bold">เริ่ม</button>
+                    <div class="mt-6 pt-6 border-t">
+                        <p class="text-[10px] text-slate-400 mb-2 uppercase font-bold tracking-widest">ให้นักเรียนสแกนเข้าร่วม</p>
+                        <div id="regQRCode" class="flex justify-center p-2 bg-white rounded-lg"></div>
+                    </div>
+                </div>`;
+            setTimeout(() => {
+                const url = document.getElementById('qrUrlInput')?.value || window.location.href;
+                new QRCode(document.getElementById("regQRCode"), { text: url, width: 120, height: 120 });
+            }, 100);
+        };
+
+        window.registerName = () => {
+            const name = document.getElementById('nameInput').value.trim();
+            if (name) { userName = name; renderQuiz(); }
+        };
+
+        const renderQuiz = () => {
+            const container = document.getElementById('content');
+            if (quizIndex < quizData.length) {
+                const q = quizData[quizIndex];
+                container.innerHTML = `
+                    <div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-lg border border-indigo-100">
+                        <div class="mb-8 flex justify-between items-center text-xs">
+                            <span class="font-bold text-slate-400">Question ${quizIndex + 1} / ${quizData.length}</span>
+                            <span class="text-indigo-600 font-bold">${userName}</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-8 text-slate-800">${q.q}</h3>
+                        <div class="space-y-4">
+                            ${q.a.map((ans, i) => `<button onclick="window.handleAnswer(${i})" id="ans-${i}" class="quiz-ans-btn w-full text-left p-6 rounded-2xl border-2 font-bold hover:bg-indigo-50">${ans}</button>`).join('')}
+                        </div>
+                    </div>`;
+            } else renderResults();
+        };
+
+        window.handleAnswer = (idx) => {
+            const correct = quizData[quizIndex].correct;
+            document.querySelectorAll('.quiz-ans-btn').forEach(btn => btn.disabled = true);
+            const selectedBtn = document.getElementById('ans-' + idx);
+            if (idx === correct) {
+                selectedBtn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
+                score++;
+            } else {
+                selectedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-700');
+                document.getElementById('ans-' + correct).classList.add('border-emerald-500', 'bg-emerald-50');
+            }
+            setTimeout(() => { quizIndex++; renderQuiz(); }, 1000);
+        };
+
+        const renderResults = () => {
+            const container = document.getElementById('content');
+            container.innerHTML = `
+                <div class="max-w-2xl mx-auto bg-white p-12 rounded-3xl shadow-xl text-center">
+                    <h2 class="text-3xl font-bold mb-2">Quiz Completed!</h2>
+                    <div class="text-7xl font-black text-indigo-600 my-8">${score} / ${quizData.length}</div>
+                    <div class="flex gap-4">
+                        <button onclick="window.saveScore()" id="saveBtn" class="flex-1 bg-emerald-600 text-white p-4 rounded-xl font-bold">${isSaving ? 'Saving...' : 'บันทึกคะแนน'}</button>
+                        <button onclick="window.resetQuiz()" class="flex-1 bg-slate-200 p-4 rounded-xl font-bold">ลองใหม่</button>
+                    </div>
+                </div>`;
+        };
+
+        window.saveScore = async () => {
+            if (!db || isSaving) {
+                if(!db) alert("ระบบฐานข้อมูลไม่พร้อมใช้งาน (กรุณารันในสภาพแวดล้อมที่กำหนด)");
+                return;
+            }
+            isSaving = true; renderResults();
+            try {
+                const scoreCollection = collection(db, 'artifacts', appId, 'public', 'data', 'scores');
+                await addDoc(scoreCollection, {
+                    name: userName, score, total: quizData.length,
+                    timestamp: new Date().toISOString(), uid: user?.uid || "anon"
+                });
+                alert('บันทึกสำเร็จ!'); window.switchTab('leaderboard');
+            } catch (e) { alert('เกิดข้อผิดพลาด'); } finally { isSaving = false; }
+        };
+
+        window.resetQuiz = () => { quizIndex = 0; score = 0; renderQuiz(); };
+
+        const renderLeaderboard = async () => {
+            const container = document.getElementById('content');
+            container.innerHTML = `
+                <div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-lg border">
+                    <h3 class="text-2xl font-bold mb-6 text-center">🏆 Leaderboard</h3>
+                    <div id="leaderboardList" class="space-y-4">
+                        <div class="flex justify-center p-8"><div class="loader"></div></div>
+                    </div>
+                </div>`;
+            if (!db) {
+                document.getElementById('leaderboardList').innerHTML = '<p class="text-center text-slate-400 py-8">ฐานข้อมูลไม่พร้อมใช้งานในการเปิดไฟล์แบบ Local</p>';
+                return;
+            }
+            try {
+                const q = query(collection(db, 'artifacts', appId, 'public', 'data', 'scores'), limit(50));
+                const snap = await getDocs(q);
+                let scores = [];
+                snap.forEach(d => scores.push(d.data()));
+                scores.sort((a,b) => b.score - a.score);
+                document.getElementById('leaderboardList').innerHTML = scores.map((s, i) => `
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border">
+                        <div class="flex items-center gap-4">
+                            <span class="w-6 h-6 flex items-center justify-center bg-indigo-100 text-indigo-700 font-bold rounded-full text-[10px]">${i+1}</span>
+                            <span class="font-bold">${s.name}</span>
+                        </div>
+                        <span class="font-black text-indigo-600">${s.score} / ${s.total}</span>
+                    </div>`).join('') || '<p class="text-center text-slate-400 py-8">ยังไม่มีคะแนน</p>';
+            } catch (e) { document.getElementById('leaderboardList').innerHTML = 'Error loading data.'; }
+        };
+
+        // Initial Load
+        renderContent();
+    </script>
+</body>
+</html>
